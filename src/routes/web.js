@@ -1,12 +1,17 @@
-import express from 'express';
+import express from "express";
+import homeContrller from "../controller/homeController";
 
 const router = express.Router();
 
-const initwebRoutes = (app) => {
-    router.get("/", (req, res) => {
-        return res.send("Hello World");
+const handlehelloWorld = (req, res) => {
+  return res.send("Hello World");
+};
 
-    })
-    return app.use("/", router);
-}
+const initwebRoutes = (app) => {
+  router.get("/", homeContrller.handlehelloWorld);
+  router.get("/user", homeContrller.handleuserPage);
+
+  return app.use("/", router);
+};
+
 export default initwebRoutes;
