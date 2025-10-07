@@ -13,10 +13,13 @@
     "@babel/core": "7.22.0",
     "@babel/node": "7.22.0",
     "@babel/preset-env": "7.22.0",
-    "body-parser": "2.0.0",
-    "dotenv": "17.2.3",
+    "bcryptjs": "3.0.2",
+    "body-parser": "^2.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
     "ejs": "3.1.10",
-    "express": "5.1.0",
+    "express": "^5.1.0",
+    "mysql2": "^2.3.3",
     "nodemon": "3.1.10"
   },
   "devDependencies": {

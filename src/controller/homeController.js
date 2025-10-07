@@ -1,3 +1,5 @@
+import userService from "../service/UserService";
+
 const handlehelloWorld = (req, res) => {
   return res.render("home.ejs");
 };
@@ -6,8 +8,18 @@ const handleuserPage = (req, res) => {
 
   return res.render("user.ejs");
 };
+const handleCreateNewUser = async (req, res) => {
+  let Email = req.body.Email;
+  let Password = req.body.Password;
+  let Username = req.body.Username;
 
+//   userService.CreateNewUser(Email, Password, Username);
+    userService.getUserList();
+  // check email exist
+  return res.send("Create new user successfully!", req.body);
+};
 module.exports = {
   handlehelloWorld,
   handleuserPage,
+  handleCreateNewUser,
 };

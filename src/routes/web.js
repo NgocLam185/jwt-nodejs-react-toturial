@@ -10,6 +10,7 @@ const handlehelloWorld = (req, res) => {
 const initwebRoutes = (app) => {
   router.get("/", homeContrller.handlehelloWorld);
   router.get("/user", homeContrller.handleuserPage);
+  router.post("/users/create-user", homeContrller.handleCreateNewUser);
 
   return app.use("/", router);
 };
