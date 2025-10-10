@@ -1,14 +1,10 @@
-import mysql from "mysql2";
+import mysql from "mysql2/promise";
 import bcrypt from "bcryptjs";
+import bluebird from "bluebird";
+
+
 
 const salt = bcrypt.genSaltSync(10);
-
-// Create the connection to database
-const connection = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  database: "jwt",
-});
 
 const hashUserPassword = (userPassword) => {
   let hashPassword = bcrypt.hashSync(userPassword, salt);
@@ -28,17 +24,32 @@ const CreateNewUser = (Email, Password, Username) => {
   );
 };
 
-const getUserList = () => {
-    let users = [];
-  connection.query(
-    `SELECT * FROM users`,
-    function (err, results, fields) {
-      if (err) {
-        console.log(err);
-      }
-      console.log(">>> check result: ", results);
-    }
-  );
+const getUserList = async () => {
+  const connection = await mysql.createConnection({
+    host: "localhost",
+    user: "root",
+    database: "jwt",
+    Promise: bluebird,
+  });
+
+  let users = [];
+  // connection.query(`SELECT * FROM users`, function (err, results, fields) {
+  //   if (err) {
+  //     console.log(err);
+  //     return users;
+  //   }
+
+  //   users = results;
+  //   console.log(">>> Run get user list: ", users);
+  //   return users;
+  // });
+  try {
+    const [rows, field] = await connection.execute("SELECT * FROM users");
+    return rows;
+  } catch (e) {
+    console.log(">>> check error: ", e);
+  }
+
 };
 
 module.exports = {
