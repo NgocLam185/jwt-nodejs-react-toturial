@@ -1,16 +1,15 @@
 import express from "express";
-import homeContrller from "../controller/homeController";
+// Sửa lỗi chính tả và dùng import * as
+import * as homeController from "../controller/homeController";
 
 const router = express.Router();
 
-const handlehelloWorld = (req, res) => {
-  return res.send("Hello World");
-};
-
 const initwebRoutes = (app) => {
-  router.get("/", homeContrller.handlehelloWorld);
-  router.get("/user", homeContrller.handleuserPage);
-  router.post("/users/create-user", homeContrller.handleCreateNewUser);
+  // Tất cả các route đều gọi đến các hàm trong homeController
+  router.get("/", homeController.handlehelloWorld);
+  router.get("/user", homeController.handleuserPage);
+  router.post("/users/create-user", homeController.handleCreateNewUser);
+  router.post("/delete-user/:id", homeController.handleDeleteUser); // <-- Gợi ý: Sửa lại route xóa user
 
   return app.use("/", router);
 };
